@@ -2,7 +2,7 @@
 
 Heavy machinery and underground industrial clubs. Brutalist concrete, metal impacts, failing comms. Where Factory of the Damned is haunted and slow, this pack is pressurised, rhythmic and built to be played hard, ending in a climax effect.
 
-**Install:** copy `../fx-mic-disk/config.json` and your four approved WAVs (`1.wav`–`4.wav`) to the root of the **fx-mic disk** drive, then eject. To try the effects before the samples are ready, use `../Testing/config.json` on its own. See [Installation](../../Documentation/Installation.md).
+**Install:** copy the five files in `../fx-mic-disk/` (`config.json` and `1.wav`–`4.wav`) to the root of the **fx-mic disk** drive, then eject. See [Installation](../../Documentation/Installation.md).
 
 ## At a glance
 
@@ -135,13 +135,13 @@ Everything at once: distortion, a low ring growl, warping feedback repeats and a
 
 ## Samples (white button)
 
-⏳ **Awaiting approval.** No audio is included yet. Nola Drift is supplying and approving every sound; nothing is invented or substituted. The slots below are the proposed brief. See the [Sample Inventory](../../Documentation/Sample-Inventory.md).
+Press the **white button** to pick a sound, then the **grey button** to play it. All four are original, synthesized from scratch (`tools/make_samples.py`), approved by Nola Drift: mono, 16-bit, 22.05 kHz. See the [Sample Inventory](../../Documentation/Sample-Inventory.md).
 
-| White | Proposed sound | What it should be | Length | Mode | Made for |
-|---|---|---|---|---|---|
-| 1 | **Steam Release** | A sudden blast of pressurised steam venting. | 1.5–3 s | one-shot | Pressure System |
-| 2 | **Steel Impact** | A heavy metal strike (girder, anvil, shipping container) with a long ring. | 1–2 s | one-shot | Steel Pulse |
-| 3 | **Emergency Signal** | An alarm or siren tone through radio static. Plays while held. | 3–5 s | hold | Emergency Transmission |
-| 4 | **War Machine Loop** | A seamless 2-bar industrial beat loop (about 120–140 BPM). | 3–4 s | start/stop loop | Collapse Protocol |
+| White | File | Sound | What it is | Length | Mode | Made for |
+|---|---|---|---|---|---|---|
+| 1 | `Samples/1-steam-release.wav` | **Steam Release** | A valve pops and a bright steam jet slowly dulls, with a falling pipe whistle. | 2.3 s | one-shot | Pressure System |
+| 2 | `Samples/2-steel-impact.wav` | **Steel Impact** | A heavy girder strike with a long, beating ring and a sub thump. | 2.0 s | one-shot | Steel Pulse |
+| 3 | `Samples/3-emergency-signal.wav` | **Emergency Signal** | A two-tone alarm through distorted radio, static and dropouts. Plays while held. | 4.2 s | hold | Emergency Transmission |
+| 4 | `Samples/4-war-machine-loop.wav` | **War Machine Loop** | Seamless 2-bar beat at 128 BPM: distorted kick, metal-clang snare, hats, steam hits, pulsing D sub. | 3.75 s | start/stop loop | Collapse Protocol |
 
 Every chain starts with `SAMPLE`, so each sound runs through whichever effect is active. Mix and match.

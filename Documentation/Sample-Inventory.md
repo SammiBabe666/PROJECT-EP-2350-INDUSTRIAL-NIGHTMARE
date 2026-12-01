@@ -1,41 +1,31 @@
 # Sample Inventory
 
-⏳ **Status: awaiting approval. No audio has been added.**
+✅ **Status: all 8 samples approved by Nola Drift (2026-12-01).**
 
-Every sound in this collection comes from Nola Drift. Nothing is invented, generated or substituted without her approval. Each pack needs four WAVs, one per white-button slot, each made for the effect with the same number.
+Every sound is original, synthesized from scratch by `tools/make_samples.py` (no recordings, nothing sampled from anyone else). Tonal sounds are in D minor so they layer together. Each pack has four, one per white-button slot, made for the effect with the same number.
 
-The descriptions, lengths and play modes below are the **proposed brief**. If a supplied sound suits a different mode or length, the config is changed to fit the sound, not the other way round.
+Format: mono, 16-bit PCM WAV, 22.05 kHz, peaks at −1 dBFS (the ambience loop at −1.5), no DC offset. Loops are crossfaded so they repeat without a click. `tools/validate.py` checks all of this.
 
-## Technical requirements (from the official guide)
+## Pack 01 · Factory of the Damned (631 KB of ~1 MB, with config)
 
-- WAV, mono or stereo, 8/16/24-bit or 32-bit float, up to 96 kHz.
-- About **1 MB total** for all four files in a pack.
-- Recommended for these packs: **mono, 16-bit, 22.05 kHz** (about 44 KB per second, so roughly 20 seconds per pack in total).
-- Loops (`startstop`) should be cut on a zero crossing so they don't click.
-- Leave a little headroom (peaks around −1 dBFS) and no long silence at the start.
+| White | Device file | Named copy | Sound | What it is | Length | Mode | Made for | Approved |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `1.wav` | `Samples/1-machine-awakens.wav` | **Machine Awakens** | A motor spins up with a gear whine, a relay clunks, and the metal housing rings out. | 3.6 s | oneshot | Factory Floor | ✅ |
+| 2 | `2.wav` | `Samples/2-hydraulic-press.wav` | **Hydraulic Press** | Hiss builds, a deep slam with a metal clang, then the piston breathes out. | 2.6 s | oneshot | Hydraulic Voice | ✅ |
+| 3 | `3.wav` | `Samples/3-factory-ambience.wav` | **Factory Ambience** | Seamless loop: a hum on D, low rumble, distant thuds every 1.25 s, creaking metal and drips. | 5.0 s | startstop | Rust Cathedral | ✅ |
+| 4 | `4.wav` | `Samples/4-malfunction.wav` | **Malfunction** | A stalling, stuttering motor with grinding gears, clicking teeth, sparks and a final jammed knock. | 3.0 s | hold | Broken Machinery | ✅ |
 
-`tools/validate.py` checks all of this once the files are in.
+## Pack 02 · Industrial Warfare (546 KB of ~1 MB, with config)
 
-## Pack 01 · Factory of the Damned
+| White | Device file | Named copy | Sound | What it is | Length | Mode | Made for | Approved |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `1.wav` | `Samples/1-steam-release.wav` | **Steam Release** | A valve pops and a bright steam jet slowly dulls, with a pipe whistle falling D5 → A4. | 2.3 s | oneshot | Pressure System | ✅ |
+| 2 | `2.wav` | `Samples/2-steel-impact.wav` | **Steel Impact** | A heavy girder strike with a long, beating ring and a sub thump. | 2.0 s | oneshot | Steel Pulse | ✅ |
+| 3 | `3.wav` | `Samples/3-emergency-signal.wav` | **Emergency Signal** | A two-tone alarm (A4/D5) through distorted radio, with static, crackle and two dropouts. | 4.2 s | hold | Emergency Transmission | ✅ |
+| 4 | `4.wav` | `Samples/4-war-machine-loop.wav` | **War Machine Loop** | Seamless 2 bars at 128 BPM: distorted kick, metal-clang snare, 16th hats, steam hits, pulsing D sub. | 3.75 s | startstop | Collapse Protocol | ✅ |
 
-| White | File | Proposed sound | What it should be | Length | Mode | Made for | Approved |
-|---|---|---|---|---|---|---|---|
-| 1 | `1.wav` | **Machine Awakens** | A large machine powering up: motor whine rising, a relay clunk, metal settling. | 2–4 s | oneshot | Factory Floor | ☐ |
-| 2 | `2.wav` | **Hydraulic Press** | A heavy press: hiss, slam, and a piston exhaling. | 1.5–3 s | oneshot | Hydraulic Voice | ☐ |
-| 3 | `3.wav` | **Factory Ambience** | Seamless loop of a dead factory: distant machinery hum, drips, metal creaks. Press to start, again to stop. | 4–6 s | startstop | Rust Cathedral | ☐ |
-| 4 | `4.wav` | **Malfunction** | Stuttering gears, sparks and grinding. Plays only while held, so you can chop it. | 2–4 s | hold | Broken Machinery | ☐ |
+## Replacing a sound
 
-## Pack 02 · Industrial Warfare
+Swap any `fx-mic-disk/N.wav` for your own WAV (mono or stereo, up to 96 kHz, keep the pack under ~1 MB), change its `playmode` in `tools/build.py` if needed, then run `python3 tools/build.py && python3 tools/docs.py && python3 tools/validate.py`.
 
-| White | File | Proposed sound | What it should be | Length | Mode | Made for | Approved |
-|---|---|---|---|---|---|---|---|
-| 1 | `1.wav` | **Steam Release** | A sudden blast of pressurised steam venting. | 1.5–3 s | oneshot | Pressure System | ☐ |
-| 2 | `2.wav` | **Steel Impact** | A heavy metal strike (girder, anvil, shipping container) with a long ring. | 1–2 s | oneshot | Steel Pulse | ☐ |
-| 3 | `3.wav` | **Emergency Signal** | An alarm or siren tone through radio static. Plays while held. | 3–5 s | hold | Emergency Transmission | ☐ |
-| 4 | `4.wav` | **War Machine Loop** | A seamless 2-bar industrial beat loop, about 120–140 BPM. | 3–4 s | startstop | Collapse Protocol | ☐ |
-
-## Approval process
-
-1. Nola Drift supplies the source recordings.
-2. Each one is trimmed and converted to the format above, and a preview is sent back for listening.
-3. Only after a yes is the file added to `<pack>/Samples/` (descriptive name) and `<pack>/fx-mic-disk/` (`1.wav`–`4.wav`), and its box above ticked.
+To regenerate the originals: `python3 tools/make_samples.py /tmp/out` (deterministic, same files every time).

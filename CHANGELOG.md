@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0] — 2026-12-01 — Release
+
+### Added
+- All 8 samples, synthesized from scratch with `tools/make_samples.py` and approved by Nola Drift.
+  - Factory of the Damned: Machine Awakens, Hydraulic Press, Factory Ambience (loop), Malfunction (hold).
+  - Industrial Warfare: Steam Release, Steel Impact, Emergency Signal (hold), War Machine Loop (128 BPM loop).
+- Each pack's `fx-mic-disk/` is now complete: `config.json` plus `1.wav`–`4.wav`.
+
 ## [0.9.0] — 2026-12-01 — Effects complete, samples pending
 
 ### Added

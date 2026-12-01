@@ -42,10 +42,10 @@ PACKS = {
                  why="There is no stutter or buffer effect, so a square LFO snaps the LOWPASS between nearly closed and wide open (a rhythmic gate), and a short DELAY repeats the pieces."),
         ],
         "samples": [
-            ("Machine Awakens", "A large machine powering up: motor whine rising, a relay clunk, metal settling.", "2–4 s"),
-            ("Hydraulic Press", "A heavy press: hiss, slam, and a piston exhaling.", "1.5–3 s"),
-            ("Factory Ambience", "Seamless loop of a dead factory: distant machinery hum, drips, metal creaks.", "4–6 s"),
-            ("Malfunction", "Stuttering gears, sparks and grinding. Plays only while held, so you can chop it.", "2–4 s"),
+            ("Machine Awakens", "A motor spins up with a gear whine, a relay clunks, and the metal housing rings out.", "3.6 s"),
+            ("Hydraulic Press", "Hiss builds, a deep slam with a metal clang, then the piston breathes out.", "2.6 s"),
+            ("Factory Ambience", "Seamless loop: a hum on D, low rumble, distant thuds, creaking metal and drips.", "5.0 s"),
+            ("Malfunction", "A stalling, stuttering motor with grinding gears, clicks, sparks and a jammed knock. Plays while held, so you can chop it.", "3.0 s"),
         ],
     },
     "Industrial-Warfare": {
@@ -79,10 +79,10 @@ PACKS = {
                  why="There is no feedback effect, so high DELAY echo with a random LFO on its time gives the unstable, self-feeding sound. HARMONY at the front sits at unison until shake drops it."),
         ],
         "samples": [
-            ("Steam Release", "A sudden blast of pressurised steam venting.", "1.5–3 s"),
-            ("Steel Impact", "A heavy metal strike (girder, anvil, shipping container) with a long ring.", "1–2 s"),
-            ("Emergency Signal", "An alarm or siren tone through radio static. Plays while held.", "3–5 s"),
-            ("War Machine Loop", "A seamless 2-bar industrial beat loop (about 120–140 BPM).", "3–4 s"),
+            ("Steam Release", "A valve pops and a bright steam jet slowly dulls, with a falling pipe whistle.", "2.3 s"),
+            ("Steel Impact", "A heavy girder strike with a long, beating ring and a sub thump.", "2.0 s"),
+            ("Emergency Signal", "A two-tone alarm through distorted radio, static and dropouts. Plays while held.", "4.2 s"),
+            ("War Machine Loop", "Seamless 2-bar beat at 128 BPM: distorted kick, metal-clang snare, hats, steam hits, pulsing D sub.", "3.75 s"),
         ],
     },
 }
@@ -96,6 +96,11 @@ SHORT = {
     "STEEL PULSE": ("Faster pulse", "Repeats pile up", "Square metal pulse"),
     "EMERGENCY TRANSMISSION": ("Clarity → corruption", "Alarm-tone interference", "Crackle and dropouts"),
     "COLLAPSE PROTOCOL": ("Feedback toward runaway", "Everything drops an octave", "Warping repeats"),
+}
+
+FILES = {
+    "Factory-of-the-Damned": ["1-machine-awakens.wav", "2-hydraulic-press.wav", "3-factory-ambience.wav", "4-malfunction.wav"],
+    "Industrial-Warfare": ["1-steam-release.wav", "2-steel-impact.wav", "3-emergency-signal.wav", "4-war-machine-loop.wav"],
 }
 
 MODE = {"oneshot": "one-shot", "hold": "hold", "startstop": "start/stop loop"}
@@ -149,8 +154,7 @@ for folder, info in PACKS.items():
     presets = sorted(cfg["presets"], key=lambda p: p["pos"])
     modes = {s["pos"]: s["playmode"] for s in cfg["samples"]}
     L = [f"# {info['title']}", "", info["idea"], "",
-         "**Install:** copy `../fx-mic-disk/config.json` and your four approved WAVs (`1.wav`–`4.wav`) to the root of the **fx-mic disk** drive, then eject. "
-         "To try the effects before the samples are ready, use `../Testing/config.json` on its own. See [Installation](../../Documentation/Installation.md).", "",
+         "**Install:** copy the five files in `../fx-mic-disk/` (`config.json` and `1.wav`–`4.wav`) to the root of the **fx-mic disk** drive, then eject. See [Installation](../../Documentation/Installation.md).", "",
          "## At a glance", "",
          "| Orange | Effect | Handle | Shake | LFO |", "|---|---|---|---|---|",
          "| no effect | **CLEAN** | — | — | — |"]
@@ -169,11 +173,11 @@ for folder, info in PACKS.items():
               f"- **Its sound:** white button {p['pos']+1}, *{info['samples'][p['pos']][0]}*.", "",
               "<details><summary>All parameter values</summary>", ""] + param_sheet(p) + ["", "</details>", ""]
     L += ["## Samples (white button)", "",
-          "⏳ **Awaiting approval.** No audio is included yet. Nola Drift is supplying and approving every sound; nothing is invented or substituted. "
-          "The slots below are the proposed brief. See the [Sample Inventory](../../Documentation/Sample-Inventory.md).", "",
-          "| White | Proposed sound | What it should be | Length | Mode | Made for |", "|---|---|---|---|---|---|"]
+          "Press the **white button** to pick a sound, then the **grey button** to play it. All four are original, synthesized from scratch "
+          "(`tools/make_samples.py`), approved by Nola Drift: mono, 16-bit, 22.05 kHz. See the [Sample Inventory](../../Documentation/Sample-Inventory.md).", "",
+          "| White | File | Sound | What it is | Length | Mode | Made for |", "|---|---|---|---|---|---|---|"]
     for i, (n, desc, ln) in enumerate(info["samples"]):
-        L.append(f"| {i+1} | **{n}** | {desc} | {ln} | {MODE[modes[i]]} | {title(presets[i]['name'])} |")
+        L.append(f"| {i+1} | `Samples/{FILES[folder][i]}` | **{n}** | {desc} | {ln} | {MODE[modes[i]]} | {title(presets[i]['name'])} |")
     L += ["", "Every chain starts with `SAMPLE`, so each sound runs through whichever effect is active. Mix and match.", ""]
     os.makedirs(os.path.join(ROOT, folder, "Documentation"), exist_ok=True)
     open(os.path.join(ROOT, folder, "Documentation", "README.md"), "w").write("\n".join(L))

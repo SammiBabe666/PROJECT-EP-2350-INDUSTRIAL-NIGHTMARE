@@ -14,8 +14,8 @@ The EP-2350 holds **one** `config.json` and up to **four** WAV files (`1.wav`–
 5. **Eject** the drive (Finder → Eject on macOS, "Safely remove" on Windows). The unit restarts and loads the pack.
 6. Play it. Orange button: CLEAN → 1 → 2 → 3 → 4. White button: pick a sound. Grey button: play it. Push the handle, shake the mic.
 
-## Try the effects before the samples are in
-Each pack has a `Testing/config.json`: the same four effects with no `samples` block, so the white button plays the mic's built-in sounds. Copy just that one file to the drive root (remove any old `1.wav`–`4.wav` first) and eject. Your voice gets the full effects straight away.
+## Use the effects with the mic's built-in sounds
+Each pack also has a `Testing/config.json`: the same four effects with no `samples` block, so the white button plays the mic's factory sounds. Copy just that one file to the drive root and eject.
 
 ## Switching packs
 Repeat the steps with the other pack's `fx-mic-disk` folder. Both packs use the same file names on purpose, so switching is a straight replacement. Only one pack fits on the mic at a time.
@@ -24,6 +24,6 @@ Repeat the steps with the other pack's `fx-mic-disk` folder. Both packs use the 
 | Problem | Fix |
 |---|---|
 | Unit won't start after copying a config | Connect it to the computer and hold **white + grey** while it powers on. The unit skips the config so you can fix or replace the file. Both configs here pass a strict JSON check (`python3 tools/validate.py`). |
-| White button plays nothing | Every file named in `config.json` (`1.wav`–`4.wav`) must be on the drive. Until the samples are approved, use `Testing/config.json`. |
+| White button plays nothing | Every file named in `config.json` (`1.wav`–`4.wav`) must be on the drive. |
 | "Not enough disk space" on an almost-empty drive | Reformat the drive as **FAT** (macOS: Disk Utility → Erase; Windows: right-click → Format), then copy again. On a Mac, run `dot_clean "/Volumes/fx-mic disk"` before ejecting to remove hidden `._` files. |
 | Very loud in headphones | The output is line level, meant for a KO II or mixer. Turn down the volume knob under the lid. |

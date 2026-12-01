@@ -2,7 +2,7 @@
 
 An abandoned factory that has started running by itself. Rust, steam, worn gears and a voice that echoes off steel. The four effects move through the building: the shop floor, the hydraulic presses, the cathedral-sized main hall, and the machine on the line that keeps jamming.
 
-**Install:** copy `../fx-mic-disk/config.json` and your four approved WAVs (`1.wav`–`4.wav`) to the root of the **fx-mic disk** drive, then eject. To try the effects before the samples are ready, use `../Testing/config.json` on its own. See [Installation](../../Documentation/Installation.md).
+**Install:** copy the five files in `../fx-mic-disk/` (`config.json` and `1.wav`–`4.wav`) to the root of the **fx-mic disk** drive, then eject. See [Installation](../../Documentation/Installation.md).
 
 ## At a glance
 
@@ -134,13 +134,13 @@ A machine catching on itself: the voice is chopped by a square-wave filter and t
 
 ## Samples (white button)
 
-⏳ **Awaiting approval.** No audio is included yet. Nola Drift is supplying and approving every sound; nothing is invented or substituted. The slots below are the proposed brief. See the [Sample Inventory](../../Documentation/Sample-Inventory.md).
+Press the **white button** to pick a sound, then the **grey button** to play it. All four are original, synthesized from scratch (`tools/make_samples.py`), approved by Nola Drift: mono, 16-bit, 22.05 kHz. See the [Sample Inventory](../../Documentation/Sample-Inventory.md).
 
-| White | Proposed sound | What it should be | Length | Mode | Made for |
-|---|---|---|---|---|---|
-| 1 | **Machine Awakens** | A large machine powering up: motor whine rising, a relay clunk, metal settling. | 2–4 s | one-shot | Factory Floor |
-| 2 | **Hydraulic Press** | A heavy press: hiss, slam, and a piston exhaling. | 1.5–3 s | one-shot | Hydraulic Voice |
-| 3 | **Factory Ambience** | Seamless loop of a dead factory: distant machinery hum, drips, metal creaks. | 4–6 s | start/stop loop | Rust Cathedral |
-| 4 | **Malfunction** | Stuttering gears, sparks and grinding. Plays only while held, so you can chop it. | 2–4 s | hold | Broken Machinery |
+| White | File | Sound | What it is | Length | Mode | Made for |
+|---|---|---|---|---|---|---|
+| 1 | `Samples/1-machine-awakens.wav` | **Machine Awakens** | A motor spins up with a gear whine, a relay clunks, and the metal housing rings out. | 3.6 s | one-shot | Factory Floor |
+| 2 | `Samples/2-hydraulic-press.wav` | **Hydraulic Press** | Hiss builds, a deep slam with a metal clang, then the piston breathes out. | 2.6 s | one-shot | Hydraulic Voice |
+| 3 | `Samples/3-factory-ambience.wav` | **Factory Ambience** | Seamless loop: a hum on D, low rumble, distant thuds, creaking metal and drips. | 5.0 s | start/stop loop | Rust Cathedral |
+| 4 | `Samples/4-malfunction.wav` | **Malfunction** | A stalling, stuttering motor with grinding gears, clicks, sparks and a jammed knock. Plays while held, so you can chop it. | 3.0 s | hold | Broken Machinery |
 
 Every chain starts with `SAMPLE`, so each sound runs through whichever effect is active. Mix and match.

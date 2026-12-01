@@ -10,7 +10,7 @@ Two performance FX packs for the **teenage engineering EP-2350 FX MIC**. Mechani
 Each pack is a ready-to-copy `fx-mic-disk` folder: one `config.json` with **4 performance effects**, plus **4 samples** (white button).
 The orange button's **no-effect position is always CLEAN**: your completely unaffected mic signal.
 
-> ⏳ **Samples: awaiting approval.** The effects are finished. The sounds are being supplied and approved by Nola Drift, so no audio is in the repo yet. Until then, each pack's `Testing/config.json` lets you play the effects with the mic's built-in sounds. See the [Sample Inventory](Documentation/Sample-Inventory.md).
+**All 8 sounds are original**, synthesized from scratch in D minor (`tools/make_samples.py`) and approved by Nola Drift. Nothing is sampled from anyone else's recordings. See the [Sample Inventory](Documentation/Sample-Inventory.md).
 
 ---
 
@@ -24,6 +24,13 @@ The orange button's **no-effect position is always CLEAN**: your completely unaf
 | 3 | **RUST CATHEDRAL** | Huge metallic reverb in a steel hall | Expands the space and decay | Floods the sound with reverb |
 | 4 | **BROKEN MACHINERY** | Rhythmic chopping and mechanical repeats | Faster, more intense stutter | Repeats jam into a chaotic malfunction |
 
+| White | Sound | Mode |
+|---|---|---|
+| 1 | Machine Awakens: motor spin-up, relay clunk, ringing housing | one-shot |
+| 2 | Hydraulic Press: hiss, slam, piston exhale | one-shot |
+| 3 | Factory Ambience: hum, rumble, distant thuds, creaks, drips | start/stop loop |
+| 4 | Malfunction: stalling motor, grinding gears, sparks | hold |
+
 [Full pack guide →](Factory-of-the-Damned/Documentation/README.md)
 
 ## Pack 02 · Industrial Warfare
@@ -35,6 +42,13 @@ The orange button's **no-effect position is always CLEAN**: your completely unaf
 | 2 | **STEEL PULSE** | Metal pulsing in rhythm | Speeds up the pulse | Repeats pile up into a rapid escalation |
 | 3 | **EMERGENCY TRANSMISSION** | Narrow, broken, distorted radio | Clarity → corruption | Alarm-tone interference burst |
 | 4 | **COLLAPSE PROTOCOL** | Distortion, glitching repeats and feedback, for the climax | Feedback escalates toward runaway | Everything drops an octave: the final collapse |
+
+| White | Sound | Mode |
+|---|---|---|
+| 1 | Steam Release: valve pop, steam jet, falling whistle | one-shot |
+| 2 | Steel Impact: girder strike with a long ring | one-shot |
+| 3 | Emergency Signal: two-tone alarm through broken radio | hold |
+| 4 | War Machine Loop: 2 bars at 128 BPM | start/stop loop |
 
 [Full pack guide →](Industrial-Warfare/Documentation/README.md)
 
@@ -59,9 +73,9 @@ Full steps, testing without samples, and recovery: [Documentation/Installation.m
 ├── README.md · CHANGELOG.md · LICENSE
 ├── Factory-of-the-Damned/
 │   ├── fx-mic-disk/      ← copy these files to the device
-│   ├── Testing/          config.json only, for trying the FX before samples
+│   ├── Testing/          config.json only, plays the mic's built-in sounds
 │   ├── FX/               one reference JSON per effect
-│   ├── Samples/          approved samples with descriptive names (pending)
+│   ├── Samples/          the same 4 samples with descriptive names
 │   └── Documentation/    pack guide
 ├── Industrial-Warfare/   (same layout)
 ├── Documentation/
@@ -71,6 +85,7 @@ Full steps, testing without samples, and recovery: [Documentation/Installation.m
 └── tools/
     ├── build.py          builds every config from one definition
     ├── docs.py           regenerates the pack guides and parameter sheet
+    ├── make_samples.py   synthesizes all 8 samples
     └── validate.py       checks configs and samples against the guide
 ```
 
