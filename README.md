@@ -97,3 +97,7 @@ Full steps, testing without samples, and recovery: [Documentation/Installation.m
 ---
 
 Unofficial fan project. EP-2350 and FX MIC are products of teenage engineering; these packs are not made, endorsed or supported by them.
+
+## Compliance
+
+Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
